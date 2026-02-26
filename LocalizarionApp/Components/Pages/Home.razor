@@ -1,0 +1,33 @@
+﻿@page "/"
+@using System.Globalization
+@using LocalizarionApp.Mode
+@using LocalizarionApp.Resources
+@rendermode @(new InteractiveServerRenderMode(prerender:false))
+
+<PageTitle>Home</PageTitle>
+
+
+
+<EditForm Model="model" OnValidSubmit="submit">
+    <DataAnnotationsValidator />
+
+    <InputText @bind-Value="@model.Name" />
+    <ValidationMessage For="() => model.Name" />
+    <button style="btn btn-danger" type="reset" title="">
+        @localizer["cancel"]
+    </button>
+    <button style="btn btn-primary" type="submit">
+        @localizer["save"]
+    </button>
+</EditForm>
+
+@code {
+    [Inject]
+    private IStringLocalizer<Resource> localizer { get; set; } = default!;
+
+    private ModelTest model { get; set; } = new();
+
+    void submit() { }
+}
+
+
